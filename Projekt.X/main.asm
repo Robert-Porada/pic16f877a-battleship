@@ -34,41 +34,57 @@ START
 ;   Ship positions: one byte per board row, bit 7 = leftmost column, 1 = ship.
 ;   Fleet per player: 1 ship 4x1, 2 ships 3x1, 3 ships 2x1, 4 ships 1x1.
 ;
-;   For testing, each player has only one row of ships.
+;   Ships must not touch, not even diagonally. Change these bytes to move them.
 ;   Player 1 starting board:
-    movlw   b'11111111'
+;     . # # # . . # .
+;     . . . . . . . .
+;     # . . . . # # .
+;     # . . # . . . .
+;     . . . # . . . #
+;     # . . . . # . #
+;     . . . . . . . #
+;     # # # # . # . .
+    movlw   b'01110010'
     movwf   0x20
     movlw   b'00000000'
     movwf   0x21
-    movlw   b'00000000'
+    movlw   b'10000110'
     movwf   0x22
-    movlw   b'00000000'
+    movlw   b'10010000'
     movwf   0x23
-    movlw   b'00000000'
+    movlw   b'00010001'
     movwf   0x24
-    movlw   b'00000000'
+    movlw   b'10000101'
     movwf   0x25
-    movlw   b'00000000'
+    movlw   b'00000001'
     movwf   0x26
-    movlw   b'00000000'
+    movlw   b'11110100'
     movwf   0x27
 ; 
 ;   Player 2 starting board:
-    movlw   b'00000000'
+;     # . # # # . . #
+;     # . . . . . . #
+;     # . # # . # . #
+;     # . . . . # . .
+;     . . . . . . . .
+;     # # . # . # . .
+;     . . . . . . . .
+;     # . . . . . . #
+    movlw   b'10111001'
     movwf   0x28
-    movlw   b'11111111'
+    movlw   b'10000001'
     movwf   0x29
-    movlw   b'00000000'
+    movlw   b'10110101'
     movwf   0x30
-    movlw   b'00000000'
+    movlw   b'10000100'
     movwf   0x31
     movlw   b'00000000'
     movwf   0x32
-    movlw   b'00000000'
+    movlw   b'11010100'
     movwf   0x33
     movlw   b'00000000'
     movwf   0x34
-    movlw   b'00000000'
+    movlw   b'10000001'
     movwf   0x35
 ;    
 ;   Player 1 shots, empty at start:
