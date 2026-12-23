@@ -1,3 +1,6 @@
 Projekt.X/build/
 Projekt.X/dist/
 Projekt.X/nbproject/private/
+*.o
+*.lst
+*.cod
