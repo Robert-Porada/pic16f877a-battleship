@@ -77,7 +77,7 @@ gplink -s <gputils>/lkr/16f877a_g.lkr -o PicsimLab/battleship.hex Projekt.X/main
 
 - Ship positions are fixed in the program. There is no placement phase.
 - The game reports hits and misses but not sunk ships, and it does not stop a player from shooting the same cell twice.
-- It was tested only in PICSimLab. Real hardware would need longer LCD delays (the LCD's clear command takes up to 1.52 ms, while the program waits only tens of microseconds) and a fuller MAX7219 setup (scan limit, intensity and decode mode), which the simulator does not require.
+- It was tested only in PICSimLab. Real hardware would need longer LCD delays.
 
 ## Background
 
