@@ -8,6 +8,13 @@ There is no C and no library code: the game logic and the drivers for the LCD an
 
 *A scripted demo game in PICSimLab at real speed. Yellow rings mark the button being pressed (added for the clip). Most of the game is skipped.*
 
+## Running it
+
+1. Install [PICSimLab](https://github.com/lcgamboa/picsimlab) (tested with version 0.9.3 on Windows).
+2. Choose **File → Load Workspace** and open `PicsimLab/battleship.pzw`. The workspace contains the board, the parts and the compiled program.
+3. Play with the **Rows** and **Columns** buttons in the *Spare parts* window.
+
+
 ## How to play
 
 - Players take turns, and the LCD shows whose turn it is.
@@ -38,12 +45,6 @@ The matrix module is driven by a MAX7219 chip connected to three pins of `PORTA`
 An HD44780 display on an 8-bit bus: data on `PORTD`, the E and RS lines on `PORTE`. Each letter has a short routine that writes its ASCII code, and each message is a sequence of these calls.
 
 The full RAM map is described at the top of [`Projekt.X/main.asm`](Projekt.X/main.asm).
-
-## Running it
-
-1. Install [PICSimLab](https://github.com/lcgamboa/picsimlab) (tested with version 0.9.3 on Windows).
-2. Choose **File → Load Workspace** and open `PicsimLab/battleship.pzw`. The workspace contains the board, the parts and the compiled program.
-3. Play with the **Rows** and **Columns** buttons in the *Spare parts* window.
 
 ## Changing the ships
 
