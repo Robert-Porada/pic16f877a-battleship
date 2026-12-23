@@ -14,7 +14,6 @@ There is no C and no library code: the game logic and the drivers for the LCD an
 2. Choose **File → Load Workspace** and open `PicsimLab/battleship.pzw`. The workspace contains the board, the parts and the compiled program.
 3. Play with the **Rows** and **Columns** buttons in the *Spare parts* window.
 
-
 ## How to play
 
 - Players take turns, and the LCD shows whose turn it is.
@@ -23,6 +22,10 @@ There is no C and no library code: the game logic and the drivers for the LCD an
 - Each player has a fleet of 10 ships: one of 4 cells, two of 3, three of 2 and four of 1, 20 cells in total. The first player to hit all 20 cells of the other fleet wins.
 
 ## How it works
+
+![The game state in memory](media/memory.gif)
+
+*The same game as in the clip above, as it looks in RAM. The board bytes were read from the simulator's memory after every move. Hit colours and ✓ marks are computed from them.*
 
 ### Boards as bits
 
