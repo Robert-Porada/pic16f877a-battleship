@@ -321,10 +321,7 @@ SHOW_SHOT_RESULT
     MOVLW   0x03 ; keep the message on screen for a moment
     MOVWF   0x2D
     call DELAY
-    
-    BCF	    PORTA, 4
-    BCF	    PORTA, 5
-    
+
     return
     
 ;   ================ READ A MOVE: ROW, THEN COLUMN ================
