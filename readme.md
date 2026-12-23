@@ -23,6 +23,8 @@ There is no C and no library code: the game logic and the drivers for the LCD an
 
 ## How it works
 
+The clip below shows the four boards in RAM during the demo game. It starts with the ship bytes in `main.asm` and draws each byte as a row of cells. Each player's shots are shown next to the ships they aim at. The panel under the boards shows the bit operations of each move: the buttons give one bit for the row and one for the column, the shot is saved with OR, and the hit test is an AND with the ships row. The first two moves are shown step by step, the next two only with the hit test. At the end, the win test checks all 8 rows of player 2's fleet.
+
 ![The game state in memory](media/memory.gif)
 
 *The same game as in the clip above, as it looks in RAM. The board bytes were read from the simulator's memory after every move. Hit colours and ✓ marks are computed from them.*
