@@ -521,7 +521,7 @@ SAVE_MOVE_PLAYER_2
     BTFSC   0x52, 4
     MOVF    0x48, W
     BTFSC   0x52, 5
-    MOVF    0x48, W
+    MOVF    0x49, W
     BTFSC   0x52, 6
     MOVF    0x50, W
     BTFSC   0x52, 7
