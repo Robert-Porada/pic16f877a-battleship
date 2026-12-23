@@ -1,5 +1,5 @@
 #include <p16f877a.inc>
-__CONFIG _FOSC_EXTRC & _WDTE_OFF & _PWRTE_OFF & _BOREN_OFF & _LVP_ON & _CPD_OFF & _WRT_OFF & _CP_OFF
+    __CONFIG _FOSC_EXTRC & _WDTE_OFF & _PWRTE_OFF & _BOREN_OFF & _LVP_ON & _CPD_OFF & _WRT_OFF & _CP_OFF
 RES_VECT CODE 0x0000
     goto START
 MAIN_PROG CODE
@@ -378,7 +378,7 @@ PRZYJMIJ_RUCH
     goto PRZYJMIJ_RUCH
     
 PRZYJMIJ_RUCH_WIERSZ
-    decfsz 0x73
+    decfsz 0x73, 1
     call KOLUMNA
     movlw 0x01
     movwf 0x73
@@ -801,28 +801,28 @@ CZEKAJ1
     goto CZEKAJ2
     goto CZEKAJ
 CZEKAJ2
-    decfsz 0x2F
+    decfsz 0x2F, 1
     goto CZEKAJ2
     goto CZEKAJ1
     
 ;================ Funkcje LCD ======================= 
  
- CZEKAJ_LCD
+CZEKAJ_LCD
     movlw 0x02
     movwf 0x70
- CZEKAJ1_LCD
+CZEKAJ1_LCD
     movlw 0x02
     movwf 0x71
-    decf 0x70
+    decf 0x70, 1
     btfsc STATUS,Z
     return
- CZEKAJ2_LCD
-    decf 0x71
+CZEKAJ2_LCD
+    decf 0x71, 1
     btfsc STATUS,Z
     goto CZEKAJ1_LCD
     goto CZEKAJ2_LCD
  
- INIT_LCD
+INIT_LCD
     movlw b'00000000' ;pierwsza linijka
     movwf PORTE
     
@@ -835,7 +835,7 @@ CZEKAJ2
     call ZATWIERDZ
     return
  
- NEXT_LINE
+NEXT_LINE
     movlw b'0000001' ;druga linijka
     movwf PORTE
 ;    
@@ -843,12 +843,12 @@ CZEKAJ2
     movwf PORTD
     call ZATWIERDZ
  
- WRITE
+WRITE
     movlw b'00000101'
     movwf PORTE
     return
     
- ZATWIERDZ
+ZATWIERDZ
     btfss PORTE, 0
     incf PORTE, 1
     call CZEKAJ_LCD
@@ -857,7 +857,7 @@ CZEKAJ2
     call CZEKAJ_LCD
     return
     
- MAKE_SHIFT
+MAKE_SHIFT
     movlw b'00000111' ;shift
     movwf PORTD
     movlw b'00000001'
@@ -865,175 +865,175 @@ CZEKAJ2
     call ZATWIERDZ
     return
  
- WRITE_A
+WRITE_A
     movlw b'01000001' ;A
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_B
+WRITE_B
     movlw b'01000010' ;B
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_C
+WRITE_C
     movlw b'01000011' ;C
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_D
+WRITE_D
     movlw b'01000100' ;D
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_E
+WRITE_E
     movlw b'01000101' ;E
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_F
+WRITE_F
     movlw b'01000110' ;F
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_G
+WRITE_G
     movlw b'01000111' ;G
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_H
+WRITE_H
     movlw b'01001000' ;H
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_I
+WRITE_I
     movlw b'01001001' ;I
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_J
+WRITE_J
     movlw b'01001010' ;J
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_K
+WRITE_K
     movlw b'01001011' ;K
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_L
+WRITE_L
     movlw b'01001100' ;L
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_M
+WRITE_M
     movlw b'01001101' ;M
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_N
+WRITE_N
     movlw b'01001110' ;N
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_O
+WRITE_O
     movlw b'01001111' ;O
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_P
+WRITE_P
     movlw b'01010000' ;P
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_R
+WRITE_R
     movlw b'01010010' ;R
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_S
+WRITE_S
     movlw b'01010011' ;S
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_T
+WRITE_T
     movlw b'01010100' ;T
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_U
+WRITE_U
     movlw b'01010101' ;U
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_W
+WRITE_W
     movlw b'01010111' ;W
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_Y
+WRITE_Y
     movlw b'01011001' ;Y
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_Z
+WRITE_Z
     movlw b'01011010' ;Z
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_ONE
+WRITE_ONE
     movlw b'00110001' ;1
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_TWO
+WRITE_TWO
     movlw b'00110010' ;2
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_WHITESPACE
+WRITE_WHITESPACE
     movlw b'00100000' ;_
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_DOT
+WRITE_DOT
     movlw b'00101110' ;.
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- WRITE_EXCLAMATION
+WRITE_EXCLAMATION
     movlw b'00100001' ;.
     movwf PORTD
     call WRITE
     call ZATWIERDZ
     return
- CLEAR_LCD
+CLEAR_LCD
     movlw b'00000001' ;kursor
     movwf PORTD
     movlw b'00000001' ;pierwsza linijka
@@ -1045,7 +1045,7 @@ CZEKAJ2
     movwf PORTE
     call ZATWIERDZ
     return
- KOLUMNA
+KOLUMNA
     BTFSC 0x72, 0
     call GRACZ_1
     BTFSC 0x72, 1
@@ -1068,7 +1068,7 @@ CZEKAJ2
     call WRITE_E
     return
 
- WIERSZ
+WIERSZ
     BTFSC 0x72, 0
     call GRACZ_1
     BTFSC 0x72, 1
@@ -1090,7 +1090,7 @@ CZEKAJ2
     call WRITE_S
     call WRITE_Z
     return
- TRAFIONY
+TRAFIONY
     BTFSC 0x72, 0
     call GRACZ_1
     BTFSC 0x72, 1
@@ -1106,7 +1106,7 @@ CZEKAJ2
     call WRITE_N
     call WRITE_Y
     return
-  NIETRAFIONY
+NIETRAFIONY
     BTFSC 0x72, 0
     call GRACZ_1
     BTFSC 0x72, 1
@@ -1125,7 +1125,7 @@ CZEKAJ2
     call WRITE_N
     call WRITE_Y
     return
- WYGRANA
+WYGRANA
     BTFSC 0x72, 0
     call GRACZ_1
     BTFSC 0x72, 1
@@ -1141,7 +1141,7 @@ CZEKAJ2
     call WRITE_A
     call WRITE_EXCLAMATION
     return
- GRACZ_1
+GRACZ_1
     call CLEAR_LCD
     call WRITE_G
     call WRITE_R
@@ -1151,7 +1151,7 @@ CZEKAJ2
     call WRITE_WHITESPACE
     call WRITE_ONE
     return
- GRACZ_2
+GRACZ_2
     call CLEAR_LCD
     call WRITE_G
     call WRITE_R
