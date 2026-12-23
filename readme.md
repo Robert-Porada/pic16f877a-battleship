@@ -43,6 +43,12 @@ The row buttons are on `PORTB` and the column buttons on `PORTC`. The program po
 
 The matrix module is driven by a MAX7219 chip connected to three pins of `PORTA` (DIN, LOAD, CLK). The program sends its serial protocol bit by bit: each command is 16 bits (register address, then data), sent MSB first with one clock pulse per bit and latched with a LOAD pulse. At startup it writes `0x01` to the shutdown register (`0x0C`) to turn the display on. To show a board, it writes the 8 row bytes to the digit registers 1–8.
 
+The clip below shows the three pins after player 1's first shot in the demo game (row 3, column 6). The program redraws the whole matrix with 8 commands, one per row. The clip zooms in on the command for row 3 and reads its 16 bits one by one: 4 ignored bits, the register number (3 = row 3) and the data byte (`00000100` = column 6 on). Next to it you can see the code line that sets each bit. The LOAD pulse at the end lights the new dot.
+
+![The LED matrix signals](media/matrix-signals.gif)
+
+*Recorded in PICSimLab with its VCD Dump part. The time axis is real; the clip itself is slowed down.*
+
 ### LCD
 
 An HD44780 display on an 8-bit bus: data on `PORTD`, the E and RS lines on `PORTE`. Each letter has a short routine that writes its ASCII code, and each message is a sequence of these calls.
