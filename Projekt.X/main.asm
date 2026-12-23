@@ -165,6 +165,7 @@ GAME_LOOP
     
     call DISPLAY_PLAYER_BOARD ; show player 1's shots on the LED matrix
     call READ_MOVE ; read player 1's move
+    call DISPLAY_PLAYER_BOARD_PLAYER_1 ; show the new shot right away
     call SHOW_SHOT_RESULT ; show HIT or MISS on the LCD
     call CHECK_PLAYER_1_WON
     BTFSC   0x3C, 1 ; if player 1 has won,
@@ -178,6 +179,7 @@ GAME_LOOP
     movwf 0x73
     call DISPLAY_PLAYER_BOARD ; show player 2's shots on the LED matrix
     call READ_MOVE ; read player 2's move
+    call DISPLAY_PLAYER_BOARD_PLAYER_2 ; show the new shot right away
     call SHOW_SHOT_RESULT ; show HIT or MISS on the LCD
     call CHECK_PLAYER_2_WON
     BTFSC   0x3C, 2 ; if player 2 has won,
