@@ -111,6 +111,10 @@ START
     MOVLW   0x00
     MOVWF   0x2A
 
+;   Selected row and column: RAM is random after power-up, so clear them
+    CLRF    0x52
+    CLRF    0x53
+
 ;   Constant used by the end-of-game check
     MOVLW   0xFF
     MOVWF   0x54
